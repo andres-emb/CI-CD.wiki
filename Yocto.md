@@ -1,7 +1,7 @@
 This section establishes the requirements to build an operating system image for the **Raspberry Pi 3 B+** from Yocto stand alone.
 The process can be extrapolated for a different device by adding the necessary layers.
 
-## Goals
+# Goals
 
 Build an operating system for the Raspberry Pi 3 B+ that allows you to use the tools to manage the **I2C** interface and also use the **AWS IoT Device SDK for C++** to communicate via MQTT with **AWS IoT core**
 
@@ -135,6 +135,10 @@ Once the system is running, the following command must be executed to modify add
 Then to bring up the interface:
 
 `ifup wlan0`
+
+## Prebuild Archives
+
+[Here](https://drive.google.com/drive/folders/13hiqzQsh7MsyqODqTsUsaQTXYwuUCQYV?usp=sharing) you can find the latest build of the operative system and also the sdk script.
 
 
 # References
