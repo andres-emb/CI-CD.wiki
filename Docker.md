@@ -43,7 +43,7 @@ The `Dockerfile.cross-pi` file contains the instructions to download and install
 To build the image, you must execute the command
 ```
 docker buildx build -f Dockerfile.cross-pi --tag cross-pi .
-```
+``` 
 
 Finally the `Dockerfile.hello-aws` file contains the instructions to compile the source code of the application, the result will be stored inside the `bin` folder.
 
