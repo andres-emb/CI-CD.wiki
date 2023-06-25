@@ -1,22 +1,20 @@
 This section establishes the requirements to build an operating system image for the **Raspberry Pi 3 B+** from Yocto stand alone.
 The process can be extrapolated for a different device by adding the necessary layers.
 
-## Goals
+# Goals
 
 Build an operating system for the Raspberry Pi 3 B+ that allows you to use the tools to manage the **I2C** interface and also use the **AWS IoT Device SDK for C++** to communicate via MQTT with **AWS IoT core**
 
 ## Get the tools
 
 ### Prerequisites
-Using the latest Ubuntu image, install the following packages to be able to use Yocto tools:
+Using the latest Ubuntu image, unstall the following packages to be able to use Yocto tools:
 ```
 sudo apt install gawk wget git diffstat unzip texinfo gcc build-essential chrpath socat cpio python3 python3-pip python3-pexpect xz-utils debianutils iputils-ping python3-git python3-jinja2 libegl1-mesa libsdl1.2-dev python3-subunit mesa-common-dev zstd liblz4-tool file locales`
 sudo locale-gen en_US.UTF-8
 ```
-Also 
 
 ### Download Poky and Meta Layers
-In this project we use the `kirkstone` version from Yocto 
 In the root folder of your project run the following commands
 ```
 git clone -b kirkstone git://git.yoctoproject.org/poky.git
@@ -67,7 +65,7 @@ i2c-tools
 ntp
 ca-certificates
 ```
-The configuration file used for this system can be found in [CI-CD/Yocto](https://github.com/andref796/CI-CD/tree/main/Yocto)
+The configuration file used for this system can be found [here]()
 
 To verify the system configuration, you can use the `bitbake core-image-base -n` command, which should produce an output similar to:
 ```
@@ -122,19 +120,15 @@ Inside the **build** folder, run the `bitbake image -c populate_sdk` command.
 
 This command generates the `tmp/deploy/sdk` folder where the `poky-glibc-x86_64-core-image-base-cortexa7t2hf-neon-vfpv4-raspberrypi3-toolchain-4.0.10.sh` file is located.
 
-Running this script will install the default toolchain in the `/opt/` folder, in this case `/opt/poky/4.0.10`.
+Running this file will install the default toolchain in the `/opt/` folder, in this case `/opt/poky/4.0.10`.
 
 Once installed, to load all the environment variables you must use the command:
 
 `source /opt/poky/4.0.10/environment-setup-cortexa7t2hf-neon-vfpv4-poky-linux-gnueabi`
 
-Or
-
-`. /opt/poky/4.0.10/environment-setup-cortexa7t2hf-neon-vfpv4-poky-linux-gnueabi`
-
 ## Set the internet connection
 
-Once the system is running, the following command must be executed to modify/add the wifi network configuration:
+Once the system is running, the following command must be executed to modify add the wifi network configuration:
 
 `wpa_passphrase “<SSID>” “<Password>” >> /etc/wpa_supplicant.conf`
 
@@ -147,6 +141,6 @@ Then to bring up the interface:
 [Here](https://drive.google.com/drive/folders/13hiqzQsh7MsyqODqTsUsaQTXYwuUCQYV?usp=sharing) you can find the latest build of the operative system and also the sdk script.
 
 
-## References
+# References
 
 
